@@ -111,6 +111,13 @@ for anchor in ["## Language policy", "## Interview rules", "## Question format"]
     check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
 check("AskUserQuestion" not in skill, "SKILL.md: виджета выбора больше нет")
 
+for anchor in ["## Step 0", "## Step 1", "## Step 2", "## Step 3", "## Step 4"]:
+    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+# Ищутся именно следы виджета. Просто «picker» искать нельзя: «a period picker» — это
+# часть интерфейса, которую пользователь заказал, и она остаётся в шагах 16 и Verification.
+for ghost in ["Picker,", "picker holds", "the picker", "a picker"]:
+    check(ghost not in skill, f"SKILL.md: не осталось следов виджета — «{ghost}»")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")
