@@ -69,6 +69,7 @@ REQUIRED_FILES = [
     ".gitignore",
     "references/templates.md",
     "references/scaffolds.md",
+    "README.md",
 ]
 for rel in REQUIRED_FILES:
     check((ROOT / rel).is_file(), f"есть файл {rel}")
@@ -161,6 +162,12 @@ check("financialpostpunk" not in templates,
       "templates.md: шпаргалка заканчивается делом, без телеграм-канала")
 check(not (ROOT / "AGENTS.md").is_file(),
       "в корне репозитория нет AGENTS.md — иначе Codex примет его за инструкции к этому репозиторию")
+
+readme = read("README.md")
+check("~/.agents/skills/vibeboarding" in readme,
+      "README.md: есть путь установки")
+check("$vibeboarding" in readme, "README.md: есть команда запуска")
+check("@financialpostpunk" in readme, "README.md: есть упоминание телеграм-канала")
 
 scaffolds = read("references/scaffolds.md")
 for anchor in ["## Single file", "## Real app", "## Design reference",
