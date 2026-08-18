@@ -19,9 +19,52 @@ def read(rel):
     return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
+# Шесть строк, которых не должно остаться нигде в скилле. Единственное место, где они
+# стоят по делу, — PORTING.md, левая колонка карты расхождений.
+CLAUDISMS = [
+    "CLAUDE.md",
+    ".claude/",
+    "AskUserQuestion",
+    "settings.local.json",
+    "/vibeboarding:start",
+    "disable-model-invocation",
+]
+
+# Сам check.py не сканируется: он содержит эти строки как образцы поиска.
+# PORTING.md не сканируется по существу дела, .gitignore и docs/ — не часть скилла.
+SCANNED = [
+    "SKILL.md",
+    "README.md",
+    "agents/openai.yaml",
+    "references/templates.md",
+    "references/scaffolds.md",
+]
+
+
+def scan(root):
+    found = []
+    for rel in SCANNED:
+        path = pathlib.Path(root) / rel
+        if not path.is_file():
+            continue
+        for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for needle in CLAUDISMS:
+                if needle in line:
+                    found.append(f"{rel}:{line_no} — {needle}")
+    return found
+
+
+if len(sys.argv) == 3 and sys.argv[1] == "--scan":
+    hits = scan(sys.argv[2])
+    for hit in hits:
+        print("✖ " + hit)
+    print(f"\nНАЙДЕНО КЛОДИЗМОВ: {len(hits)}")
+    sys.exit(1 if hits else 0)
+
 REQUIRED_FILES = [
     "SKILL.md",
     "agents/openai.yaml",
+    "PORTING.md",
     "LICENSE",
     ".gitignore",
 ]
@@ -53,6 +96,16 @@ check(re.search(r"^name:\s*vibeboarding\s*$", front, re.M) is not None,
       "SKILL.md: name = vibeboarding")
 check(re.search(r"^description:\s*\S", front, re.M) is not None,
       "SKILL.md: есть description")
+
+porting = read("PORTING.md")
+for needle in CLAUDISMS:
+    check(needle in porting,
+          f"PORTING.md: в карте расхождений есть строка про {needle}")
+
+hits = scan(ROOT)
+check(not hits, "клодизмов нет ни в одном файле скилла")
+for hit in hits:
+    print("   " + hit)
 
 print()
 if errors:
