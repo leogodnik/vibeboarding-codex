@@ -103,3 +103,74 @@ Question text: «Что вы планируете дальше? Сейчас я 
 - «Не знаю — решите сами» → take «Я всё рассказал», name that choice in one sentence, move on.
 
 Whatever comes back is a plan, and plans are never built. Anything the user drops as an aside later in the interview — «а потом, наверное, ещё…» — is a plan too, and is treated the same way.
+
+## Step 5. Who will use it
+
+Own turn. Four options, as a numbered list: «Только я» / «Я и ещё несколько человек» / «Много людей, в том числе посторонние» / «Пока не знаю».
+Add «Не понимаю, объясните подробнее» as an option of its own, per `## Interview rules`, in front of «Пока не знаю».
+Draw the technical conclusions yourself, in the plain words required by `## Tone rules`:
+
+- Только я → no password entry; data stays locally on their machine.
+- Я и ещё несколько человек → one simple shared login; data in one shared place.
+- Много людей → a separate login per person. Warn in one sentence that this is noticeably more work, and offer to start with the «только я» version so they see a result first.
+- Пока не знаю → take «только я».
+
+How the data is actually stored does not follow from this step alone. It follows from this answer together with Steps 7 and 8, and the user settles it themselves at Step 10 — where these three answers decide only which option you mark as the recommendation. Never announce a storage decision here.
+
+## Step 6. Different rights
+
+Conditional. Ask it only when Step 5 was «Я и ещё несколько человек» or «Много людей». Otherwise skip it in silence — do not mention that a question was skipped.
+
+Own turn. Four options, as a numbered list. Reference wording:
+
+Question: «Все, кто будет этим пользоваться, делают одно и то же — или у людей разные роли?»
+
+- «Все делают одно и то же» — one kind of user, one set of screens.
+- «Кто-то только смотрит, кто-то вносит» — two kinds of user: one who can look at everything, one who can also enter and change. That is the whole of it.
+- «Не понимаю, объясните подробнее» — the way out, per `## Interview rules`: two or three sentences on each of the two answers above, then this same question again.
+- «Не знаю — решите сами» → take «все делают одно и то же», name that choice in one sentence, move on.
+
+Ask it in these words about work, never as «права доступа» or «роли пользователей» — `## Tone rules` bans the jargon and this step is the reason the jargon is not needed. Two kinds of user is the ceiling: never build a system of permissions the interview did not ask for.
+
+## Step 7. Where the data comes from
+
+Own turn. Four options, as a numbered list: «Ввожу руками» / «Из одного файла — Excel или выгрузка» / «Из нескольких мест — файлы, системы, выгрузки» / «Пока не знаю».
+Add «Не понимаю, объясните подробнее» as an option of its own, per `## Interview rules`, in front of «Пока не знаю».
+
+- Из одного файла → in the next, separate, free-text turn, ask the user to put a sample file into the project folder or to describe in words what columns it has.
+- Из нескольких мест → in the next, separate, free-text turn, one free-text question: «Перечислите, откуда именно будут приходить данные — всё, что вспомните.» The count comes out of that answer; do not ask for it as a number. If any of the named places is another system, warn in one sentence that it may need access you do not have right now, and offer to work from an exported file as a first step.
+- Пока не знаю → take «ввожу руками», one source.
+
+The number of sources is one of the three answers behind the recommendation at Step 10 — the other two are Step 5 and Step 8 — and it also points at what this project actually does, which is what Step 11 recommends from. Note it and carry it forward; decide nothing here.
+
+## Step 8. Where it will live
+
+Own turn. Four options, as a numbered list. Reference wording:
+
+Question: «Где этим удобнее пользоваться — только на вашем компьютере, или чтобы открывалось откуда угодно?»
+
+- «Только на моём компьютере»
+- «Чтобы открывалось из интернета — с телефона, из другого места, коллегами»
+- «Сейчас на компьютере, а потом из интернета»
+- «Не знаю — решите сами» → take «только на моём компьютере», name that choice in one sentence, move on.
+
+Add «Не понимаю, объясните подробнее» as an option of its own, per `## Interview rules`, in front of «Не знаю — решите сами».
+
+Never use the words «деплой» or «хостинг» — `## Tone rules` bans the first and the second is no better.
+
+If the answer is «из интернета» or «потом из интернета», say in one plain sentence that today the project is built on their computer, and that putting it on the internet is a separate piece of work they can ask for whenever they want. Nothing is published in this session — `## Version control` in `references/scaffolds.md` forbids it outright.
+
+This answer feeds two later steps: the shape at Step 9 and the recommendation you will mark at Step 10.
+
+## Step 9. How do you want to launch it
+
+Own turn. Four options, as a numbered list, with an honest explanation of each:
+
+- «Файл, который открывается двойным кликом» — «Ничего устанавливать не надо. Открывается в браузере как обычная страница. Подходит для калькуляторов, дашбордов и таблиц.»
+- «Настоящее приложение» — «Возможностей больше: данные сохраняются между запусками, могут работать несколько человек, можно потом выложить в интернет. Но понадобится установить дополнительные программы, и запускать его нужно будет командой — я покажу как.»
+- «Не понимаю, объясните подробнее» — the way out, per `## Interview rules`. This is the most consequential technical answer in the whole interview, so the explanation matters most here: two or three sentences on each of the two shapes, per `## Interview rules`, then this same question again. Say what each one gives them and what it costs them in practice — what they will be able to do with it, and what they will have to install or type. Nothing about languages, libraries or servers.
+- «Не знаю — решите сами» → take «файл двойным кликом», except when the conflict rule below applies — then take «настоящее приложение». Name the choice in one sentence, move on.
+
+Conflict rule: if the double-click file is chosen while any of these is true — Step 5 was «Много людей», Step 7 was «из нескольких мест» or named another system, Step 8 was «из интернета» or «потом из интернета» — name the conflict in one sentence, in plain words about what they will not be able to do, and recommend «настоящее приложение». Then do whatever the user decides.
+
+What this step decides is the shape, and only the shape. Where the data will live and what the project is made on are the next two questions — and they are asked only if the answer here was «настоящее приложение», because the double-click file has neither choice to make.

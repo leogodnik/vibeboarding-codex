@@ -118,6 +118,11 @@ for anchor in ["## Step 0", "## Step 1", "## Step 2", "## Step 3", "## Step 4"]:
 for ghost in ["Picker,", "picker holds", "the picker", "a picker"]:
     check(ghost not in skill, f"SKILL.md: не осталось следов виджета — «{ghost}»")
 
+for anchor in ["## Step 5", "## Step 6", "## Step 7", "## Step 8", "## Step 9"]:
+    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+check("слот" not in skill and "slots are taken" not in skill and "slot is free" not in skill,
+      "SKILL.md: механики занятых слотов не осталось")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")
