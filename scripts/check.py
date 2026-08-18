@@ -107,6 +107,10 @@ check(not hits, "клодизмов нет ни в одном файле ски�
 for hit in hits:
     print("   " + hit)
 
+for anchor in ["## Language policy", "## Interview rules", "## Question format"]:
+    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+check("AskUserQuestion" not in skill, "SKILL.md: виджета выбора больше нет")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")
