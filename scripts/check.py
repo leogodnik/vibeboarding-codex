@@ -68,6 +68,7 @@ REQUIRED_FILES = [
     "LICENSE",
     ".gitignore",
     "references/templates.md",
+    "references/scaffolds.md",
 ]
 for rel in REQUIRED_FILES:
     check((ROOT / rel).is_file(), f"есть файл {rel}")
@@ -160,6 +161,17 @@ check("financialpostpunk" not in templates,
       "templates.md: шпаргалка заканчивается делом, без телеграм-канала")
 check(not (ROOT / "AGENTS.md").is_file(),
       "в корне репозитория нет AGENTS.md — иначе Codex примет его за инструкции к этому репозиторию")
+
+scaffolds = read("references/scaffolds.md")
+for anchor in ["## Single file", "## Real app", "## Design reference",
+               "## Version control", "## Launch and verify", "## Never add"]:
+    check(anchor in scaffolds, f"scaffolds.md: есть раздел «{anchor}»")
+check("git init" in scaffolds, "scaffolds.md: каркас создаёт историю изменений")
+check("before the project is built" in scaffolds,
+      "scaffolds.md: история изменений поднимается до сборки, а не после")
+for line in [".codex/config.toml", "!.env.example", "*-service-account.json",
+             "credentials.json"]:
+    check(line in scaffolds, f"scaffolds.md: .gitignore закрывает {line}")
 
 print()
 if errors:
