@@ -67,6 +67,7 @@ REQUIRED_FILES = [
     "PORTING.md",
     "LICENSE",
     ".gitignore",
+    "references/templates.md",
 ]
 for rel in REQUIRED_FILES:
     check((ROOT / rel).is_file(), f"есть файл {rel}")
@@ -142,6 +143,23 @@ check("trust" in report,
 
 check("Claude" not in skill and "Клод" not in skill,
       "SKILL.md: агент везде называется Codex")
+
+templates = read("references/templates.md")
+for anchor in ["## AGENTS.md", "## Cheat sheet", "## Sandbox", "## Plan file"]:
+    check(anchor in templates, f"templates.md: есть раздел «{anchor}»")
+check('approval_policy = "on-request"' in templates,
+      "templates.md: approval_policy = on-request")
+# on-failure обязан быть назван — как запрет — и не должен быть задан как значение.
+check("on-failure" in templates,
+      "templates.md: есть прямой запрет на устаревшее on-failure")
+check(re.search(r'^approval_policy\s*=\s*"on-failure"', templates, re.M) is None,
+      "templates.md: on-failure нигде не задан как значение")
+check('sandbox_mode = "workspace-write"' in templates,
+      "templates.md: sandbox_mode = workspace-write")
+check("financialpostpunk" not in templates,
+      "templates.md: шпаргалка заканчивается делом, без телеграм-канала")
+check(not (ROOT / "AGENTS.md").is_file(),
+      "в корне репозитория нет AGENTS.md — иначе Codex примет его за инструкции к этому репозиторию")
 
 print()
 if errors:
