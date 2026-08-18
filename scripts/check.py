@@ -127,6 +127,11 @@ for anchor in ["## Step 10", "## Step 11", "## Step 12", "## Step 13", "## Step 
     check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
 check("AGENTS.md" in skill, "SKILL.md: память проекта называется AGENTS.md")
 
+for anchor in ["## Step 15", "## Step 16",
+               "## Saving the plan instead of building", "## Now and later"]:
+    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+check(".codex/config.toml" in skill, "SKILL.md: настройки песочницы называются .codex/config.toml")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")

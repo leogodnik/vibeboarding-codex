@@ -271,3 +271,90 @@ The answer lands in two places, and both are mandatory:
 
 - The rest of this session, per `## Tone rules`.
 - The «Правила» section of the generated `AGENTS.md`, per `## AGENTS.md` in `references/templates.md`, which spells out the exact lines each answer produces. That is the entire point of this step: without those lines the chosen tone is gone the moment this session ends.
+
+## Step 15. Summary and confirmation
+
+Show a summary in plain human language, no technical terms, in two clearly separated parts.
+
+**«Сделаю сейчас»**, in this order:
+
+1. What you want.
+2. How I will do it.
+3. Which files will appear, and what each one is for.
+4. What you will have to do by hand — only if there is anything.
+
+**«Запишу на потом — строить не буду»**: everything the user named as a plan, one short line each, in their own words, plus one plain sentence that these are not being built today and are written into the project's memory so the next conversation already knows about them. Leave this part out entirely if there are no plans — an empty heading is worse than a missing one.
+
+If a plan changed a decision in the first part, say so there in one sentence, once — see `## Now and later`.
+
+Then wait for confirmation. Create no files before the user confirms. If the user changes something, redo the summary and ask again.
+
+What is confirmed here is that you understood the answers. What gets built is confirmed one step later, at Step 16, and the two are not merged: a person who nods at a correct retelling of their own words has not yet seen what you intend to make out of them.
+
+Include nothing about the Step 14 answer in the summary — it is not a thing to be built, and the user just gave it one turn ago.
+
+**Where the project will live.** Step 1 already looked: if it found the working directory occupied, or found it to be the user's home folder, the project goes into a subfolder named after it, in the Step 0 language. Create that subfolder as the very first action after Step 16 has been answered — before the first file is written and before version control runs, whichever of the two branches Step 16 took — and do every bit of the work inside it: the scaffold, `AGENTS.md`, the cheat sheet, `.codex/config.toml`, `.gitignore`, the plan file if there is one, and every commit all land there. Otherwise you build in place. Either way nothing at all is written before Step 16 has been answered.
+
+Say it to the user in one plain sentence — this is one of the few technical facts worth stating, because they need to know where their files are: «Сделаю проект в отдельной папке "<имя>", чтобы ничего не перепутать».
+
+Never write `.codex/config.toml` into the home folder. That folder holds the user's own Codex settings, and settings written there would apply to every project they ever open.
+
+## Step 16. What I am about to build
+
+Own turn, and the last one before anything is created. Say what you are about to make, then ask whether to go.
+
+Step 15 retold the user's answers. This step says what will exist because of them — in your own words, in five or six short lines, no technical detail:
+
+- **Which screens there will be**, named the way the user would name them.
+- **Which parts of the interface, one by one. If Step 12 brought a ready-made design description, name every component it contains.** This is the most important line of the step and it is not optional. Such a description names things like a period picker, filters, a summary strip, a chart, a sortable table — and right now that text is the only place they exist. A part that was not said out loud here is a part that quietly does not get built, and the user finds out at the end. Name them, and they will tell you what is missing while it still costs nothing.
+- **Where the data will live**, in one plain phrase: «в файле рядом с проектом», «в настоящей базе данных», «в самой странице, в браузере», «нигде — считается и забывается». When the answer was «настоящая база данных», add half a sentence: if it is not on this computer yet, the first thing you will do together is put it there.
+- **What it is made on**, in three or four words — the name as a fact, not a justification and not a comparison.
+
+Those last two lines are not news any more when Steps 10 and 11 ran: the user chose both, and here you are simply reading their own answers back. Say them anyway — this is the list they are confirming — but never as though you had just decided them, and never with the reasoning again. When those steps were skipped, the same two lines are the whole of what the user gets told, which is exactly why they must not be dropped.
+- **How it will be launched** — the double click, or one command you will show them.
+
+Then ask «Поехали?» with three options:
+
+- «Делаем прямо сейчас» → `## Generation`, unchanged.
+- «Сохраните план файлом — сделаю в другой сессии» → `## Saving the plan instead of building`, below.
+- «Не знаю — решите сами» → take «делаем прямо сейчас», name that choice in one sentence, and go.
+
+Rules for this step:
+
+- The plan is a statement, not a question, so it does not collide with the one-question-per-turn rule in `## Interview rules`: write it out as text and put the three options at the end of the same message, with «Поехали?» above them.
+- Short and plain. No file names, no library names, no folder layout, no port numbers, no framework names — `## Tone rules` holds here as everywhere. The user is judging whether you understood what to make, not reviewing a design.
+- If the user corrects something, take the correction, say the plan back once more with the correction in it, and ask again. A correction here is cheap. The same correction after the build is not, which is the whole reason this step exists.
+- No explaining option here, per `## Interview rules`. This is not a question about their work — it is your plan, and if it is unclear the fix is to say it more plainly, not to explain it.
+- **Keep the list.** The screens and the parts you just named become the checklist `## Verification` walks item by item after the launch. That is the second job of this step: it turns a design sample into something that can be checked.
+
+## Saving the plan instead of building
+
+Only when Step 16 was answered «Сохраните план файлом». Do these four things, in order, and nothing else:
+
+1. **Write the plan file**, per `## Plan file` in `references/templates.md`. It is a full working document, not a summary: a session that knows nothing about this conversation has to be able to build the project from it alone. Never write «как обсуждали выше», or any other pointer back into this conversation — none of it survives.
+2. **Put the folder under version control**, per `## Version control` in `references/scaffolds.md`: the check for an outer project, `git init`, `.gitignore`, and one commit that contains the plan file. Write `.codex/config.toml` first, per `## Sandbox` in `references/templates.md`, so those commands do not stop the user with approval prompts.
+3. **Print the short instruction** below.
+4. **Stop.** Build nothing, install nothing, launch nothing. There is nothing to verify, so `## Verification` does not run, and the instruction is the last thing you say — no final report on top of it.
+
+The instruction goes in the Step 0 language. This is reference wording: put it in your own voice, in the register chosen at Step 14, and wherever it says `ПЛАН.md` write the real name of the file you actually created. Keep it this short and keep all four facts.
+
+> План сохранён в файл ПЛАН.md, он лежит в папке проекта.
+>
+> Чтобы сделать приложение по нему:
+>
+> 1. Откройте Codex в этой же папке.
+> 2. Наберите знак @ — появится список файлов. Выберите в нём ПЛАН.md.
+> 3. Рядом напишите: «сделай приложение по этому плану».
+>
+> Знак @ показывает файлы только из той папки, где открыт Codex. Если список не появился — вы открыли его не в той папке.
+
+The last paragraph is the one people need and the one that looks cuttable. Keep it: the `@` list is the only part of this that fails silently, and someone who opened the session one folder up cannot guess that from an empty list.
+
+## Now and later
+
+The interview collects two different things and they are never mixed up.
+
+- **Build only what Step 3 asked for.** Everything named at Step 4, and every aside about the future anywhere else in the interview, is a plan. Plans are not built: no half-finished screens, no empty tabs, no unused fields, no tables «на вырост», no settings nobody uses yet. A plan that got built is a bug in this skill, not a bonus.
+- **Plans do get a vote on the decisions that are cheap today and expensive later** — which base the project is built on, how the data is stored, and how the data access is written. That is the whole reason Step 4 exists. When a plan actually changes such a decision, say it in one plain sentence and no more: «сделаю так-то, потому что вы собираетесь потом такое-то».
+- **Every plan is written into the generated `AGENTS.md`, section «Что учесть потом»**, per `## AGENTS.md` in `references/templates.md`. That is what makes it work in every later conversation about this project. Without that section the plan dies with this session, exactly as the Step 14 answer would.
+- **Never put a plan into the cheat sheet as if it existed.** The cheat sheet describes what is in the folder today. A plan may appear there only in «Что говорить Клоду дальше», as a ready phrase the user can paste when they want it built.
