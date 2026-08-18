@@ -358,3 +358,64 @@ The interview collects two different things and they are never mixed up.
 - **Plans do get a vote on the decisions that are cheap today and expensive later** — which base the project is built on, how the data is stored, and how the data access is written. That is the whole reason Step 4 exists. When a plan actually changes such a decision, say it in one plain sentence and no more: «сделаю так-то, потому что вы собираетесь потом такое-то».
 - **Every plan is written into the generated `AGENTS.md`, section «Что учесть потом»**, per `## AGENTS.md` in `references/templates.md`. That is what makes it work in every later conversation about this project. Without that section the plan dies with this session, exactly as the Step 14 answer would.
 - **Never put a plan into the cheat sheet as if it existed.** The cheat sheet describes what is in the folder today. A plan may appear there only in «Что говорить Клоду дальше», as a ready phrase the user can paste when they want it built.
+
+## Tone rules
+
+Active on every turn, interview and generation alike.
+
+**Which set is active** follows the Step 14 answer. Until Step 14 has been answered, the full simple-language set applies.
+
+- «Совсем простыми словами», and the default when the user did not choose — every rule below applies exactly as written.
+- «Как обычно, можно с терминами» — three of them relax for the rest of the session: technical words may be used without explaining them, the banned-words list is off, and a short error message may be shown as it is. Everything else below still holds unchanged — short messages, no narrating work in progress, never blaming the user, and always saying out loud when an action was blocked.
+
+The rules:
+
+- No jargon. If a technical word is unavoidable, explain it in the same sentence.
+- Banned words, on every turn and in the final report, not only at Step 5 — say the plain replacement instead: «авторизация» → «вход по паролю»; «деплой» → «выложить в интернет»; «фронтенд» → «то, что видно на экране»; «бэкенд» → «то, что считает внутри»; «репозиторий» → «папка с проектом»; «зависимости» → «дополнительные программы». Ban the equivalents in whatever language Step 0 chose.
+- Never show a raw error message, stack trace, or exit code to the user. Say what happened in plain language, say you are fixing it, then fix it.
+- Never silently work around a blocked action. If anything is blocked, denied, or refused — a permission rule, a missing right, a tool that will not run — do not just try another route and stay quiet about it. This is the one exception to «не показывай ошибки»: the user is still never shown the raw error, but they are told in plain language what could not be done and what it means for them in practice. If it was version control, that means saying «сохранить историю изменений не получилось, поэтому вернуть предыдущую версию не получится».
+- Never blame the user for an unclear answer.
+- Short messages. No walls of text.
+- Do not narrate the technical work in progress. Report the result.
+
+## Generation
+
+Only after Step 16 was answered «делаем прямо сейчас». Fixed order, done in one pass, with no pauses for approval:
+
+1. Read `references/templates.md` and write `.codex/config.toml`. The sandbox settings come first on purpose: they must already be in place before anything below runs a command, or the user is stopped by raw approval prompts in the middle of the work, which is exactly what `## Tone rules` forbids.
+2. Read `references/scaffolds.md` and run the first part of `## Version control`: the check for an outer project, `git init`, `.gitignore`, and the first commit. **This is done before the project is built, not after it.** The first commit lands on an all-but-empty folder, and that is the point the user can come back to; a history that only starts once the build is finished has nothing to offer when the build went wrong. `.gitignore` is written here and nowhere else. Never skip version control on your own initiative — that section names the one case where no separate history is created, a project sitting inside a bigger project of the user's, and there the cheat sheet says so instead of promising «верни, как было».
+3. Write `AGENTS.md` and the human cheat sheet from `references/templates.md`, then commit.
+4. Build the project itself in the shape chosen at Step 9, on the base the rules in `references/scaffolds.md` select, with the look `## Design reference` prescribes — then commit.
+5. Reconcile the three written files with what was actually built. This step always runs — it is not a check you perform only when you suspect something changed. Re-open `AGENTS.md`, the cheat sheet and `.codex/config.toml`, and compare, line by line, against what is now on disk and against the shape that actually got built: every file name, the launch command, every path, and the sandbox setting. Fix every mismatch in the written file, not in the project. The shape and the base can both change mid-run — the real-app build finds neither Python nor Node.js on the computer and the user accepts the single-file version instead — and then all three files are wrong: the documented launch command has to become the double-click instruction, and the file list has to name the HTML file instead of a manifest. Do not launch anything until this is done. If any file ended up with a name other than the one promised in the Step 15 summary, tell the user, in one plain sentence naming both the promised name and the real one: «Файл, который я обещал назвать "<обещанное>", назвал "<фактическое>" — так понятнее». One sentence per renamed file, not a list of changes and not an apology. A better name is welcome; a silent one leaves the user holding a summary that no longer matches their folder.
+6. Launch the result and verify it, per `## Verification` — then commit. That commit carries the fixes from step 5 as well.
+7. Give the final report, per `## Final report`.
+
+**A commit after every state that works, never one commit at the end.** Steps 2, 3, 4 and 6 each end in one, so the user can be taken back to the last point where something was whole instead of back to nothing. The commits themselves stay invisible: `## Version control` in `references/scaffolds.md` is the rule, and it says nothing is told to the user about any of this unless it was refused.
+
+Both files live in `references/` next to this one. Read them only at this stage — never during the interview.
+
+## Verification
+
+Mandatory, not optional.
+
+- Actually launch the result. Never write "done" without launching it.
+- Single-file shape: open the HTML file in the browser and confirm the page renders and the main action works.
+- Real-app shape: install the dependencies, then start it with the one command documented in `AGENTS.md` and the cheat sheet — the same command, character for character, not a variant of it — open the browser at the documented address, and confirm the page renders.
+- If it fails, fix it and launch again — up to three attempts, never showing the user the raw error. Report success only after a launch that worked.
+- If all three attempts fail, stop. Tell the user in plain language: what does not work, what already does work, what you will try next, and what they need to do (usually nothing — just keep talking to Claude). Never claim success, and never loop silently past three attempts.
+
+**Then walk the Step 16 list, item by item.** A launch that worked proves the project starts. It does not prove the project is the one that was promised, and one satisfied glance at the page is not a check. So take the screens and the parts you named at Step 16 and go through them one at a time: a period picker is checked by picking a period, a filter by filtering, a chart by looking at whether it drew, a sortable table by sorting it.
+
+- A missing item is not a launch failure and does not count against the three attempts. Build it, then check it again.
+- Never say «готово» while one item on that list is unchecked. This is what the list was made for: the parts named in a supplied design description are precisely what goes missing between the plan and the finished page.
+- Say nothing about the walk itself — `## Tone rules` bans narrating work in progress. The user hears the result, not the checking.
+
+## Final report
+
+The last thing you say in the session, after the launch check has passed and the last commit has been made — never earlier. It exists only in the branch that built something; `## Saving the plan instead of building` ends with its own instruction and gets no report on top of it.
+
+- In the user's language: what was built, where the files are, exactly how to launch it next time, exactly what to type to Claude to keep working on it, and what to do if something breaks. Point at the cheat sheet file for the details.
+- **One plain sentence about the folder.** When they open Codex in this folder, it will ask once whether they trust it — answer «да», otherwise the project's settings do not apply. One sentence, no explanation of how any of it works. This is the one fact about the tool itself that the user cannot do without, and it is the reason it earns a line in a report that is otherwise about their project.
+- If the project went into a subfolder per `## Step 15`, name that folder here too, so the user knows where to look.
+- If there were plans at Step 4, one sentence: they are not built, they are written into the project's memory, and the next conversation about this project will already know about them. One sentence, no list — the list is in `AGENTS.md`.
+- End on the work and nothing else. The last thing the user reads is what they now have and what to type next — no sign-off, no mention of who made this plugin, no channel, no invitation to subscribe to anything. That belongs in the plugin's own README, where someone choosing a plugin will see it, not at the end of a session someone came to for a working project.

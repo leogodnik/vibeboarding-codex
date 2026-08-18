@@ -132,6 +132,14 @@ for anchor in ["## Step 15", "## Step 16",
     check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
 check(".codex/config.toml" in skill, "SKILL.md: настройки песочницы называются .codex/config.toml")
 
+for anchor in ["## Tone rules", "## Generation", "## Verification", "## Final report"]:
+    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+check("financialpostpunk" not in skill,
+      "SKILL.md: финальный отчёт заканчивается делом, без телеграм-канала")
+report = skill.split("## Final report", 1)[-1]
+check("trust" in report,
+      "SKILL.md: в финальном отчёте есть фраза про доверие к папке")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")
