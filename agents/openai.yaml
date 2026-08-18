@@ -1,0 +1,9 @@
+interface:
+  display_name: VIBEBOARDING
+  short_description: Старт нового проекта для тех, кто не программист
+  brand_color: "#C4714F"
+  default_prompt: Начать новый проект
+policy:
+  allow_implicit_invocation: false
+dependencies:
+  tools: []
