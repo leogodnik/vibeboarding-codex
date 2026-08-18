@@ -19,7 +19,7 @@ def read(rel):
     return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
-# Шесть строк, которых не должно остаться нигде в скилле. Единственное место, где они
+# Семь строк, которых не должно остаться нигде в скилле. Единственное место, где они
 # стоят по делу, — PORTING.md, левая колонка карты расхождений.
 CLAUDISMS = [
     "CLAUDE.md",
@@ -28,6 +28,7 @@ CLAUDISMS = [
     "settings.local.json",
     "/vibeboarding:start",
     "disable-model-invocation",
+    "Bash(",
 ]
 
 # Сам check.py не сканируется: он содержит эти строки как образцы поиска.
@@ -111,32 +112,38 @@ for hit in hits:
     print("   " + hit)
 
 for anchor in ["## Language policy", "## Interview rules", "## Question format"]:
-    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", skill, re.M) is not None,
+          f"SKILL.md: есть раздел «{anchor}»")
 check("AskUserQuestion" not in skill, "SKILL.md: виджета выбора больше нет")
 
 for anchor in ["## Step 0", "## Step 1", "## Step 2", "## Step 3", "## Step 4"]:
-    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", skill, re.M) is not None,
+          f"SKILL.md: есть раздел «{anchor}»")
 # Ищутся именно следы виджета. Просто «picker» искать нельзя: «a period picker» — это
 # часть интерфейса, которую пользователь заказал, и она остаётся в шагах 16 и Verification.
 for ghost in ["Picker,", "picker holds", "the picker", "a picker"]:
     check(ghost not in skill, f"SKILL.md: не осталось следов виджета — «{ghost}»")
 
 for anchor in ["## Step 5", "## Step 6", "## Step 7", "## Step 8", "## Step 9"]:
-    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", skill, re.M) is not None,
+          f"SKILL.md: есть раздел «{anchor}»")
 check("слот" not in skill and "slots are taken" not in skill and "slot is free" not in skill,
       "SKILL.md: механики занятых слотов не осталось")
 
 for anchor in ["## Step 10", "## Step 11", "## Step 12", "## Step 13", "## Step 14"]:
-    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", skill, re.M) is not None,
+          f"SKILL.md: есть раздел «{anchor}»")
 check("AGENTS.md" in skill, "SKILL.md: память проекта называется AGENTS.md")
 
 for anchor in ["## Step 15", "## Step 16",
                "## Saving the plan instead of building", "## Now and later"]:
-    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", skill, re.M) is not None,
+          f"SKILL.md: есть раздел «{anchor}»")
 check(".codex/config.toml" in skill, "SKILL.md: настройки песочницы называются .codex/config.toml")
 
 for anchor in ["## Tone rules", "## Generation", "## Verification", "## Final report"]:
-    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", skill, re.M) is not None,
+          f"SKILL.md: есть раздел «{anchor}»")
 check("financialpostpunk" not in skill,
       "SKILL.md: финальный отчёт заканчивается делом, без телеграм-канала")
 report = skill.split("## Final report", 1)[-1]
@@ -148,7 +155,8 @@ check("Claude" not in skill and "Клод" not in skill,
 
 templates = read("references/templates.md")
 for anchor in ["## AGENTS.md", "## Cheat sheet", "## Sandbox", "## Plan file"]:
-    check(anchor in templates, f"templates.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", templates, re.M) is not None,
+          f"templates.md: есть раздел «{anchor}»")
 check('approval_policy = "on-request"' in templates,
       "templates.md: approval_policy = on-request")
 # on-failure обязан быть назван — как запрет — и не должен быть задан как значение.
@@ -160,6 +168,8 @@ check('sandbox_mode = "workspace-write"' in templates,
       "templates.md: sandbox_mode = workspace-write")
 check("financialpostpunk" not in templates,
       "templates.md: шпаргалка заканчивается делом, без телеграм-канала")
+check("Claude" not in templates and "Клод" not in templates,
+      "templates.md: агент везде называется Codex")
 check(not (ROOT / "AGENTS.md").is_file(),
       "в корне репозитория нет AGENTS.md — иначе Codex примет его за инструкции к этому репозиторию")
 
@@ -172,15 +182,18 @@ check("@financialpostpunk" in readme, "README.md: есть упоминание 
 scaffolds = read("references/scaffolds.md")
 for anchor in ["## Single file", "## Real app", "## Design reference",
                "## Version control", "## Launch and verify", "## Never add"]:
-    check(anchor in scaffolds, f"scaffolds.md: есть раздел «{anchor}»")
+    check(re.search(rf"^{re.escape(anchor)}", scaffolds, re.M) is not None,
+          f"scaffolds.md: есть раздел «{anchor}»")
 check("git init" in scaffolds, "scaffolds.md: каркас создаёт историю изменений")
 check("before the project is built" in scaffolds,
       "scaffolds.md: история изменений поднимается до сборки, а не после")
 for line in [".codex/config.toml", "!.env.example", "*-service-account.json",
              "credentials.json"]:
     check(line in scaffolds, f"scaffolds.md: .gitignore закрывает {line}")
+check("Claude" not in scaffolds and "Клод" not in scaffolds,
+      "scaffolds.md: агент везде называется Codex")
 
-check(not any("plugin" in text or "плагин" in text.lower()
+check(not any("plugin" in text.lower() or "плагин" in text.lower()
               for text in (skill, templates, scaffolds, readme)),
       "нигде не осталось слова «плагин» — это скилл, а не плагин")
 

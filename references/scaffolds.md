@@ -13,7 +13,7 @@ How to use this file:
 
 Order of operations, fixed:
 
-1. Write `.codex/config.toml` from `references/templates.md` — first, so the permissions are in place before anything below runs a command.
+1. Write `.codex/config.toml` from `references/templates.md` — first, so the sandbox settings are on disk before the first commit below and in force the next time Codex is opened here.
 2. `## Version control`, steps 1–4: the check for an outer project, `git init`, `.gitignore`, and the first commit — **before the project is built**, on an all-but-empty folder. That commit is the point the user can be brought back to.
 3. Write `AGENTS.md` and the cheat sheet from `references/templates.md`, then commit.
 4. Build the shape — `## Single file` or `## Real app` — with the look `## Design reference` prescribes, then commit.
@@ -175,7 +175,7 @@ Mandatory for both shapes. The project is not finished until it has been launche
 
    - Every file name, character for character — the HTML file the user double-clicks, `design.md` if there is one, and every file listed in «Где что лежит». The launch check below opens the file that exists, so a wrong name in the cheat sheet passes verification silently and leaves the user with a lifeline document that points at nothing.
    - The launch command, character for character — what is written in `AGENTS.md` and in the cheat sheet against the command you actually ran, and any extra step the build added (for example the xlsx→CSV save-as step from `## Single file`, which has to be written into the cheat sheet's «Как запустить» now, not assumed to be there).
-   - The sandbox setting against what this project actually needs. `workspace-write` covers everything both shapes do, so what is checked here is that `.codex/config.toml` exists, that it is in the project folder and not in a parent one, and that nothing in the build turned out to need more. If something did, that is a sign the build stepped outside the project folder — fix the build, not the setting.
+   - The sandbox setting against what this project actually needs. `workspace-write` covers the writing and the launching both shapes do, so what is checked here is that `.codex/config.toml` exists, that it is in the project folder and not in a parent one, and that nothing in the build turned out to need to write outside it. If something did, that is a sign the build stepped outside the project folder — fix the build, not the setting. Installing the extra programs is not that case: it needs the network, Codex asks about it once, and that is normal.
 
    **The shape and the base can both change mid-run.** The real-app build looks for Python and Node.js after these three files are already written; if neither is there and the user takes the offered `## Single file` version, all three describe a project that was never built. Then this step rewrites them: «Как запустить» becomes the double-click instruction instead of a command, and «Где что лежит» lists the HTML file instead of a manifest. Fix the written files; never bend the project to match a stale document.
 
@@ -257,7 +257,7 @@ Mandatory for both shapes, and invisible to the user. It exists so the cheat she
 
 6. **Say nothing about any of this — unless it was blocked.** Do not narrate it, do not list it in the final report, and never use the word «репозиторий» with the user — `## Tone rules` bans it. In the cheat sheet this shows up only as the fact that «Верни, как было до последних изменений» works — or, in the step-1 case, does not appear at all. The one exception is the blocked-action rule in `## Tone rules` of `SKILL.md`: if `git init`, `git add` or any of the commits is denied or refused, never quietly skip the step and carry on. Say in plain words that the history of changes was not saved and that «вернуть предыдущую версию не получится» — the cheat sheet promises it, and silence would leave that promise empty. That rule is about a denial only; the skip in step 1 is not one, and is never announced.
 
-7. **Local only.** Never run `git push`, never add a remote, never mention GitHub, never ask whether the user wants to publish — including when Step 8 said the project will one day live on the internet. That is a separate piece of work for a later conversation, and Step 8 already told the user so. The `ask` rule on `Bash(git push:*)` in the permissions template is a guard rail, not an invitation to use it.
+7. **Local only.** Never run `git push`, never add a remote, never mention GitHub, never ask whether the user wants to publish — including when Step 8 said the project will one day live on the internet. That is a separate piece of work for a later conversation, and Step 8 already told the user so. Nothing in `.codex/config.toml` forbids a push — there is no list of forbidden commands any more — so this rule is the only thing between a beginner's project and the internet.
 
 ## Never add
 

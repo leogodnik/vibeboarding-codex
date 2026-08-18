@@ -158,7 +158,7 @@ There is no second version of this file. It does not depend on the shape chosen 
 
 Why it is built this way (this explanation is for you, not for the user — never paste it into the project):
 
-- `sandbox_mode = "workspace-write"` lets the work happen inside the project folder without stopping to ask, and keeps it there. Everything both shapes do — writing files, installing the project's own extra programs, launching it — happens inside that folder.
+- `sandbox_mode = "workspace-write"` lets the work happen inside the project folder without stopping to ask, and keeps it there. Writing files and launching the project happen inside that folder and need no approval. Installing the project's own extra programs reaches the network, which `workspace-write` does not cover, so Codex asks about it once — that question is expected here, not a sign the settings are wrong.
 - `approval_policy = "on-request"` asks only when something genuinely needs to step outside, at the moment it comes up, instead of handing the user a list of command patterns to approve in advance. A person who is not a programmer cannot judge such a list, and the interview never asks them to.
 - **Never write `approval_policy = "on-failure"`.** It looks like the more precise answer to "do not interrupt the person" and it is the trap in this section: the documentation marks it deprecated and prescribes `on-request` for interactive runs.
 - There is no list of forbidden commands, and none is needed. The old permissions file carried one and admitted what it was worth: a rule matches the command as written, so a compound line slips past it — «это сеть, а не гарантия». The sandbox is the real thing, and it does that job by bounding where writing can happen at all.
@@ -166,8 +166,8 @@ Why it is built this way (this explanation is for you, not for the user — neve
 
 Rules for adapting it:
 
-- **Do not adapt it.** Two lines, the same two in every project. If a build seems to need more than `workspace-write`, that is a sign the build stepped outside the project folder — fix the build, not the setting.
-- **Do not write `.gitignore` here.** `## Version control` in `references/scaffolds.md` writes it in the very next step, and it already puts `.codex/config.toml` in — a local settings file has no business in a shared folder — alongside the lines that keep keys and passwords out of the history of changes. One file written from two places is one file quietly overwritten by the second of them.
+- **Do not adapt it.** Two lines, the same two in every project. If a build wants to write outside the project folder, that is a sign the build stepped outside where it belongs — fix the build, not the setting. If it needs the network — installing the extra programs — nothing is wrong: approve the one prompt and carry on.
+- **Do not write `.gitignore` here.** `## Version control` in `references/scaffolds.md` writes it in the very next step, and it already puts `.codex/config.toml` in — how much this person wants to be asked, and how tightly to sandbox their own machine, is their choice and not part of the project — alongside the lines that keep keys and passwords out of the history of changes. One file written from two places is one file quietly overwritten by the second of them.
 
 ## Plan file
 

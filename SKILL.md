@@ -106,7 +106,7 @@ Whatever comes back is a plan, and plans are never built. Anything the user drop
 
 ## Step 5. Who will use it
 
-Own turn. Four options, as a numbered list: «Только я» / «Я и ещё несколько человек» / «Много людей, в том числе посторонние» / «Пока не знаю».
+Own turn. A numbered list: «Только я» / «Я и ещё несколько человек» / «Много людей, в том числе посторонние» / «Пока не знаю».
 Add «Не понимаю, объясните подробнее» as an option of its own, per `## Interview rules`, in front of «Пока не знаю».
 Draw the technical conclusions yourself, in the plain words required by `## Tone rules`:
 
@@ -134,7 +134,7 @@ Ask it in these words about work, never as «права доступа» or «р
 
 ## Step 7. Where the data comes from
 
-Own turn. Four options, as a numbered list: «Ввожу руками» / «Из одного файла — Excel или выгрузка» / «Из нескольких мест — файлы, системы, выгрузки» / «Пока не знаю».
+Own turn. A numbered list: «Ввожу руками» / «Из одного файла — Excel или выгрузка» / «Из нескольких мест — файлы, системы, выгрузки» / «Пока не знаю».
 Add «Не понимаю, объясните подробнее» as an option of its own, per `## Interview rules`, in front of «Пока не знаю».
 
 - Из одного файла → in the next, separate, free-text turn, ask the user to put a sample file into the project folder or to describe in words what columns it has.
@@ -145,7 +145,7 @@ The number of sources is one of the three answers behind the recommendation at S
 
 ## Step 8. Where it will live
 
-Own turn. Four options, as a numbered list. Reference wording:
+Own turn. A numbered list. Reference wording:
 
 Question: «Где этим удобнее пользоваться — только на вашем компьютере, или чтобы открывалось откуда угодно?»
 
@@ -382,7 +382,7 @@ The rules:
 
 Only after Step 16 was answered «делаем прямо сейчас». Fixed order, done in one pass, with no pauses for approval:
 
-1. Read `references/templates.md` and write `.codex/config.toml`. The sandbox settings come first on purpose: they must already be in place before anything below runs a command, or the user is stopped by raw approval prompts in the middle of the work, which is exactly what `## Tone rules` forbids.
+1. Read `references/templates.md` and write `.codex/config.toml`. The sandbox settings come first on purpose: the file is then on disk before the first commit below, and it is in force from the next time Codex is opened in this folder. It does not govern this session — Codex read its settings when the session opened, and this folder had no such file then. That is why the cheat sheet and the final report each carry one plain sentence about the folder Codex asks you to trust.
 2. Read `references/scaffolds.md` and run the first part of `## Version control`: the check for an outer project, `git init`, `.gitignore`, and the first commit. **This is done before the project is built, not after it.** The first commit lands on an all-but-empty folder, and that is the point the user can come back to; a history that only starts once the build is finished has nothing to offer when the build went wrong. `.gitignore` is written here and nowhere else. Never skip version control on your own initiative — that section names the one case where no separate history is created, a project sitting inside a bigger project of the user's, and there the cheat sheet says so instead of promising «верни, как было».
 3. Write `AGENTS.md` and the human cheat sheet from `references/templates.md`, then commit.
 4. Build the project itself in the shape chosen at Step 9, on the base the rules in `references/scaffolds.md` select, with the look `## Design reference` prescribes — then commit.
