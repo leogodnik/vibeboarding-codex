@@ -140,6 +140,9 @@ report = skill.split("## Final report", 1)[-1]
 check("trust" in report,
       "SKILL.md: в финальном отчёте есть фраза про доверие к папке")
 
+check("Claude" not in skill and "Клод" not in skill,
+      "SKILL.md: агент везде называется Codex")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")

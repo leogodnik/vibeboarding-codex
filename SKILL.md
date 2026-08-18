@@ -357,7 +357,7 @@ The interview collects two different things and they are never mixed up.
 - **Build only what Step 3 asked for.** Everything named at Step 4, and every aside about the future anywhere else in the interview, is a plan. Plans are not built: no half-finished screens, no empty tabs, no unused fields, no tables «на вырост», no settings nobody uses yet. A plan that got built is a bug in this skill, not a bonus.
 - **Plans do get a vote on the decisions that are cheap today and expensive later** — which base the project is built on, how the data is stored, and how the data access is written. That is the whole reason Step 4 exists. When a plan actually changes such a decision, say it in one plain sentence and no more: «сделаю так-то, потому что вы собираетесь потом такое-то».
 - **Every plan is written into the generated `AGENTS.md`, section «Что учесть потом»**, per `## AGENTS.md` in `references/templates.md`. That is what makes it work in every later conversation about this project. Without that section the plan dies with this session, exactly as the Step 14 answer would.
-- **Never put a plan into the cheat sheet as if it existed.** The cheat sheet describes what is in the folder today. A plan may appear there only in «Что говорить Клоду дальше», as a ready phrase the user can paste when they want it built.
+- **Never put a plan into the cheat sheet as if it existed.** The cheat sheet describes what is in the folder today. A plan may appear there only in «Что говорить Codex дальше», as a ready phrase the user can paste when they want it built.
 
 ## Tone rules
 
@@ -402,7 +402,7 @@ Mandatory, not optional.
 - Single-file shape: open the HTML file in the browser and confirm the page renders and the main action works.
 - Real-app shape: install the dependencies, then start it with the one command documented in `AGENTS.md` and the cheat sheet — the same command, character for character, not a variant of it — open the browser at the documented address, and confirm the page renders.
 - If it fails, fix it and launch again — up to three attempts, never showing the user the raw error. Report success only after a launch that worked.
-- If all three attempts fail, stop. Tell the user in plain language: what does not work, what already does work, what you will try next, and what they need to do (usually nothing — just keep talking to Claude). Never claim success, and never loop silently past three attempts.
+- If all three attempts fail, stop. Tell the user in plain language: what does not work, what already does work, what you will try next, and what they need to do (usually nothing — just keep talking to Codex). Never claim success, and never loop silently past three attempts.
 
 **Then walk the Step 16 list, item by item.** A launch that worked proves the project starts. It does not prove the project is the one that was promised, and one satisfied glance at the page is not a check. So take the screens and the parts you named at Step 16 and go through them one at a time: a period picker is checked by picking a period, a filter by filtering, a chart by looking at whether it drew, a sortable table by sorting it.
 
@@ -414,7 +414,7 @@ Mandatory, not optional.
 
 The last thing you say in the session, after the launch check has passed and the last commit has been made — never earlier. It exists only in the branch that built something; `## Saving the plan instead of building` ends with its own instruction and gets no report on top of it.
 
-- In the user's language: what was built, where the files are, exactly how to launch it next time, exactly what to type to Claude to keep working on it, and what to do if something breaks. Point at the cheat sheet file for the details.
+- In the user's language: what was built, where the files are, exactly how to launch it next time, exactly what to type to Codex to keep working on it, and what to do if something breaks. Point at the cheat sheet file for the details.
 - **One plain sentence about the folder.** When they open Codex in this folder, it will ask once whether they trust it — answer «да», otherwise the project's settings do not apply. One sentence, no explanation of how any of it works. This is the one fact about the tool itself that the user cannot do without, and it is the reason it earns a line in a report that is otherwise about their project.
 - If the project went into a subfolder per `## Step 15`, name that folder here too, so the user knows where to look.
 - If there were plans at Step 4, one sentence: they are not built, they are written into the project's memory, and the next conversation about this project will already know about them. One sentence, no list — the list is in `AGENTS.md`.
