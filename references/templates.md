@@ -7,7 +7,7 @@ Read at generation time only, after Step 16 has been answered. There are four te
 
 How to use this file:
 
-- Every heading and every sentence the user will read goes into the language picked at Step 0. File names, paths, commands, config keys and the JSON stay exactly as written here.
+- Every heading and every sentence the user will read goes into the language picked at Step 0. File names, paths, commands, config keys and the TOML stay exactly as written here.
 - The Russian text in the templates is reference wording, not literal output. Translate it into the Step 0 language, keeping the meaning, the tone and roughly the length. If Step 0 is Русский, use it as written.
 - `<angle brackets>` mark a placeholder you replace with the real value for this project. Never leave a placeholder, and never write the angle brackets into the generated file.
 - Fill every template from the interview answers. Do not ask the user anything more at this stage.
