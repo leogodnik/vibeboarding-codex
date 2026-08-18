@@ -123,6 +123,10 @@ for anchor in ["## Step 5", "## Step 6", "## Step 7", "## Step 8", "## Step 9"]:
 check("слот" not in skill and "slots are taken" not in skill and "slot is free" not in skill,
       "SKILL.md: механики занятых слотов не осталось")
 
+for anchor in ["## Step 10", "## Step 11", "## Step 12", "## Step 13", "## Step 14"]:
+    check(anchor in skill, f"SKILL.md: есть раздел «{anchor}»")
+check("AGENTS.md" in skill, "SKILL.md: память проекта называется AGENTS.md")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")

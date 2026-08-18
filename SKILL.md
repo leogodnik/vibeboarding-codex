@@ -174,3 +174,100 @@ Own turn. Four options, as a numbered list, with an honest explanation of each:
 Conflict rule: if the double-click file is chosen while any of these is true — Step 5 was «Много людей», Step 7 was «из нескольких мест» or named another system, Step 8 was «из интернета» or «потом из интернета» — name the conflict in one sentence, in plain words about what they will not be able to do, and recommend «настоящее приложение». Then do whatever the user decides.
 
 What this step decides is the shape, and only the shape. Where the data will live and what the project is made on are the next two questions — and they are asked only if the answer here was «настоящее приложение», because the double-click file has neither choice to make.
+
+## Step 10. Where the data will live
+
+Conditional. Ask it only when Step 9 was «Настоящее приложение». Skip it in silence otherwise: in the double-click file the data lives in the browser on that one computer and there is nothing to choose. Skip it in silence too when this project genuinely keeps nothing between runs — a calculator that works out an answer and forgets it. Say nothing about the skip either way; Step 16 states where the data lives regardless.
+
+Own turn. Four options, as a numbered list. Work out the recommendation **before** you ask, then mark that option in its own label — «(рекомендую)» — and add one sentence saying why it is the recommendation *for this project*, in the user's own terms, not in general.
+
+Reference wording:
+
+Question: «Где будут храниться ваши данные? Два варианта, разница простая.»
+
+- «Файл рядом с проектом» — «Ставить и запускать ничего не надо. Данные лежат в папке проекта: скопировали папку — данные поехали вместе с ней, вернули проект к прежней версии — числа вернулись вместе с ним. Нескольким людям за одним компьютером этого хватает с запасом.»
+- «Настоящая база данных» — «Выдерживает много людей одновременно и работу через интернет. Но живёт отдельно от папки проекта: вернёте проект к прежней версии — данные назад не вернутся. Если её на компьютере ещё нет — помогу поставить: покажу по шагам, куда нажимать, это несколько минут.»
+- «Не понимаю, объясните подробнее» — the way out, per `## Interview rules`: two or three sentences on each of the two answers above, then this same question again.
+- «Не знаю — решите сами» → take whichever option you marked as the recommendation, name that choice in one sentence, move on.
+
+**Which one to recommend.** «Файл рядом с проектом» in almost every case: it is the right answer for one person, for a few people on one computer, and for anything that is not going on the internet yet. Recommend «настоящая база данных» only when the earlier answers point hard at it — Step 5 «Много людей» together with Step 8 «из интернета» — and even then say in the same breath what it costs: if that database is not on this computer yet, it has to be put there first, and that is a few extra minutes at the start with you walking them through it.
+
+**Never check what is installed here.** Running a command during the interview stops the user with an approval prompt they cannot judge, and the sandbox settings do not exist yet — this folder may not even be a trusted one. The check happens at build time; `### Data` in `references/scaffolds.md` says exactly what to do when the answer and the computer disagree — one plain sentence, then the offer to walk them through the installation, never a silent swap.
+
+Never use the word «база» as a threat or an achievement. It is one of two ordinary answers, and the recommended one is usually the simpler.
+
+## Step 11. What it should be made on
+
+Conditional, on the same condition as Step 10: only when Step 9 was «Настоящее приложение». The double-click file is one HTML page and there is nothing to choose — skip in silence.
+
+Own turn. Four options, as a numbered list. Work out the recommendation **before** you ask, from Step 3 and Step 7:
+
+- Numbers, tables, files, reports, calculations, reading Excel or CSV, anything the person already does in a spreadsheet → **Питон**.
+- A busy interface — many screens, a lot of live interaction, something meant to be used by many people in a browser → **Node.js**.
+- If both fit, recommend Питон: this audience already writes Python for their spreadsheets, and code they can read is worth more to them than code you find tidier.
+
+Mark that one «(рекомендую)» in its own label and give one sentence on why, about *their* project: «Советую Питон — вы описали разбор выгрузки и отчёт по месяцам, это ровно его работа».
+
+Reference wording:
+
+Question: «На чём это сделать? Оба варианта рабочие, разница вот в чём.»
+
+- «Питон» — «На нём считают, разбирают таблицы и делают отчёты. Код читается почти как английский текст, и примеров и людей, которые потом помогут, по нему больше всего.»
+- «Node.js» — «Тот же язык, на котором работают страницы в браузере. Удобнее, когда на экране много живого — фильтры, обновление без перезагрузки — и когда людей много.»
+- «Не понимаю, объясните подробнее» — the way out, per `## Interview rules`: two or three sentences on each of the two, then this same question again.
+- «Не знаю — решите сами» → take the one you recommended, name that choice in one sentence, move on.
+
+Rules for this step:
+
+- **Never present one of them as the serious one, or as the one for people who know more.** They are two ordinary answers with different strengths, and the wording above is deliberately even. A user who picks out of pride ends up with a project they cannot read — the same mistake Step 14 exists to prevent.
+- **Never check what is installed here**, for the same reason as Step 10. The check is at build time, and `### Choosing the base` in `references/scaffolds.md` says what to do when the chosen one is not on the computer: one plain sentence and an honest choice, never a silent swap.
+- Nothing else is opened up. The framework, the libraries, the folder layout and the port are still settled at build time and never asked about. This question is about the one word the user will see in their own launch command — not an invitation to review a design.
+
+## Step 12. A sample to go by
+
+Own turn. Three options, as a numbered list. Design gets its own step because a sample the user already has beats any styling you would invent — and because a sample that stays in the conversation is a sample that was never used.
+
+Question text: «Есть что-то, на что это должно быть похоже? Подойдёт что угодно: ссылка на сайт или программу, картинка, готовое описание оформления, которое вам где-то выдали, или просто ваши слова.»
+
+- «Есть — покажу»
+- «Нет, ничего конкретного»
+- «Не знаю — решите сами» → take «нет, ничего конкретного», name that choice in one sentence, move on.
+
+If «Есть — покажу» is chosen, the next turn is free text and asks nothing else. Ask for whatever they have and take it as it comes: «Пришлите, что есть. Ссылка, картинка, текст с описанием оформления, или своими словами — годится любое. Если это картинка, положите её в папку проекта и напишите в этом же сообщении, как она называется.»
+
+All four kinds carry the same weight. Never say a picture would be better than words, never ask for a second form of the same thing, and never ask them to explain a link. If they name a site, do not try to open or fetch it — take what they say about it at face value and ask nothing further.
+
+What they give is recorded word for word and reaches the build: `## Design reference` in `references/scaffolds.md` says how each kind is applied and where it is written down so it outlives this conversation. A sample that got a polite acknowledgement and no further use is the one failure this step exists to prevent.
+
+If a sample was given, skip Step 13 — the sample governs the look and a taste question on top of it would only compete with it.
+
+## Step 13. How it should look
+
+Only when Step 12 produced no sample. Own turn. Three options, as a numbered list:
+
+- «На ваш вкус — сделайте просто и аккуратно»
+- «Строго, по-деловому — как отчёт для руководства»
+- «Мягко и спокойно — для себя, каждый день»
+
+The question text carries the reassurance in one short sentence, so nobody feels they are committing to something they cannot judge: «Если потом вид не понравится — просто скажите об этом своими словами, и я переделаю».
+«На ваш вкус» is also the answer for anyone who does not care: if the user says they do not know, take it, name the choice in one short sentence, and move on. That is why this step carries no separate "I don't know" option — `## Interview rules` exempts it.
+The answer reaches the build: `## Design reference` in `references/scaffolds.md` says what each choice means on screen. Say nothing more about the look in the final report — the reassurance was already given here.
+
+## Step 14. How I should talk to you
+
+Own turn. Three options, as a numbered list. This is the only answer in the whole interview that outlives the session: it is written into the generated `AGENTS.md` and governs every later conversation about this project. It is asked last because by now the user has seen how you talk and can judge from experience instead of guessing.
+
+Question text, with the reassurance in the same breath: «Как мне разговаривать с вами дальше — сейчас и во всех следующих разговорах про этот проект? Если передумаете — просто скажите об этом своими словами, и я поменяю.»
+
+- «Совсем простыми словами» — «Никаких технических слов. Если без какого-то никак не обойтись — объясню его тут же, в том же предложении. Ошибки буду пересказывать человеческим языком, а не показывать как есть.»
+- «Как обычно, можно с терминами» — «Буду называть вещи своими именами и не разжёвывать. Короче и быстрее.»
+- «Не знаю — решите сами» → take «совсем простыми словами», name that choice in one sentence, move on.
+
+Never present the second option as the grown-up one. It is offered as shorter and faster, never as the choice for someone who knows more — a user who takes it out of pride is then stuck with a project they cannot read.
+
+This is not Step 2. Step 2 decided how much explaining happens during this interview; this step decides which words are used from here on, for good. If the two answers look contradictory — «Быстро» there and «совсем простыми словами» here, or the other way round — they are not in conflict. Keep both exactly as given and never ask the user to reconcile them.
+
+The answer lands in two places, and both are mandatory:
+
+- The rest of this session, per `## Tone rules`.
+- The «Правила» section of the generated `AGENTS.md`, per `## AGENTS.md` in `references/templates.md`, which spells out the exact lines each answer produces. That is the entire point of this step: without those lines the chosen tone is gone the moment this session ends.
