@@ -180,6 +180,10 @@ for line in [".codex/config.toml", "!.env.example", "*-service-account.json",
              "credentials.json"]:
     check(line in scaffolds, f"scaffolds.md: .gitignore закрывает {line}")
 
+check(not any("plugin" in text or "плагин" in text.lower()
+              for text in (skill, templates, scaffolds, readme)),
+      "нигде не осталось слова «плагин» — это скилл, а не плагин")
+
 print()
 if errors:
     print(f"ПРОВАЛЕНО: {len(errors)}")
