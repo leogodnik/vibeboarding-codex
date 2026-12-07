@@ -1,6 +1,7 @@
 ---
 name: vibeboarding
 description: "Start a brand-new project for someone who is not a programmer. Asks a plain-language interview in the user's own language — what they want to build, what they plan after that, who will use it and with what rights, where the data comes from and how many sources there are, where the project will live, how they want to launch it, where their data should be kept and what the project should be made on — those last two offered as two plain options each, with one marked as the recommendation — and what it should look like, then says in plain words what it is about to build and waits for a go-ahead, or writes that plan to a file for a later session, and builds a working project plus a short AGENTS.md, a plain-language cheat sheet, and a safe sandbox setting. Use ONLY when explicitly starting a new project from scratch; invoke manually with $vibeboarding."
+disable-model-invocation: true
 ---
 
 # VIBEBOARDING

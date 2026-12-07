@@ -19,7 +19,7 @@ def read(rel):
     return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
-# Семь строк, которых не должно остаться нигде в скилле. Единственное место, где они
+# Шесть строк, которых не должно остаться нигде в скилле. Единственное место, где они
 # стоят по делу, — PORTING.md, левая колонка карты расхождений.
 CLAUDISMS = [
     "CLAUDE.md",
@@ -27,7 +27,6 @@ CLAUDISMS = [
     "AskUserQuestion",
     "settings.local.json",
     "/vibeboarding:start",
-    "disable-model-invocation",
     "Bash(",
 ]
 
@@ -100,6 +99,10 @@ check(re.search(r"^name:\s*vibeboarding\s*$", front, re.M) is not None,
       "SKILL.md: name = vibeboarding")
 check(re.search(r"^description:\s*\S", front, re.M) is not None,
       "SKILL.md: есть description")
+# Codex это поле игнорирует, но Kimi Code видит скиллы в ~/.agents/skills и без него
+# запускает скилл сам, по обычной фразе пользователя.
+check(re.search(r"^disable-model-invocation:\s*true\s*$", front, re.M) is not None,
+      "SKILL.md: disable-model-invocation: true (для Kimi, который тоже видит этот скилл)")
 
 porting = read("PORTING.md")
 for needle in CLAUDISMS:

@@ -10,7 +10,7 @@
 | # | Оригинал | Версия для Codex |
 |---|---|---|
 | 1 | команда `/vibeboarding:start` | `/skills` или `$vibeboarding` |
-| 2 | `disable-model-invocation: true` во фронтматтере `SKILL.md` | `policy.allow_implicit_invocation: false` в `agents/openai.yaml` |
+| 2 | `disable-model-invocation: true` во фронтматтере `SKILL.md` | `policy.allow_implicit_invocation: false` в `agents/openai.yaml`; строка во фронтматтере тоже осталась — Codex её не читает, а Kimi Code, который видит скиллы в `~/.agents/skills`, без неё запускает скилл сам |
 | 3 | генерируется `CLAUDE.md` | генерируется `AGENTS.md` |
 | 4 | «не удаляйте папку `.claude/` — в ней настройки» | то же про `.codex/` |
 | 5 | `marketplace.json` и `plugin.json` | таких файлов нет; их роль берёт `README.md` |
